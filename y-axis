@@ -1,0 +1,563 @@
+
+y-axis-platform-complete/
+├── 🧠 api/ (Phase 1 - Enhanced Backend)
+├── ⚛️ ui/ (Phase 2 - Enhanced Frontend) 
+├── 📚 docs/ (Phase 4 - Documentation)
+├── 🐳 infra/ (Phase 3 - Deployment)
+├── 🤖 intelligence/ (Phase 5 - PDF AI)
+├── ⚙️ scripts/
+├── 📄 .github/
+└── 🚀 Root Configuration Files
+
+y-axis-platform-complete/
+├── 📁 api/
+│   ├── 📁 config/
+│   │   ├── env.js
+│   │   ├── db.js
+│   │   └── oauth.js
+│   ├── 📁 graphql/
+│   │   ├── schema.js
+│   │   ├── 📁 resolvers/
+│   │   │   ├── index.js
+│   │   │   ├── userResolver.js
+│   │   │   ├── taskResolver.js
+│   │   │   ├── subscriptionResolver.js
+│   │   │   ├── documentResolver.js
+│   │   │   └── chatResolver.js
+│   │   └── 📁 typeDefs/
+│   │       ├── user.js
+│   │       ├── task.js
+│   │       ├── subscription.js
+│   │       ├── document.js
+│   │       └── chat.js
+│   ├── 📁 models/
+│   │   ├── User.js
+│   │   ├── Task.js
+│   │   ├── Document.js
+│   │   └── Conversation.js
+│   ├── 📁 middleware/
+│   │   ├── authMiddleware.js
+│   │   ├── errorHandler.js
+│   │   ├── rateLimiter.js
+│   │   └── fileUpload.js
+│   ├── 📁 services/
+│   │   ├── pdfService.js
+│   │   ├── vectorService.js
+│   │   ├── chatService.js
+│   │   ├── userService.js
+│   │   └── taskService.js
+│   ├── 📁 utils/
+│   │   ├── logger.js
+│   │   ├── glyphMapper.js
+│   │   ├── glyphLogger.js
+│   │   ├── pdfParser.js
+│   │   └── embeddings.js
+│   ├── 📁 tests/
+│   │   ├── user.test.js
+│   │   ├── task.test.js
+│   │   ├── document.test.js
+│   │   └── chat.test.js
+│   ├── package.json
+│   ├── server.js
+│   ├── health-check.js
+│   └── Dockerfile
+├── 📁 ui/
+│   ├── 📁 src/
+│   │   ├── 📁 api/
+│   │   │   └── client.js
+│   │   ├── 📁 components/
+│   │   │   ├── Glyph.jsx
+│   │   │   ├── GlyphRing.jsx
+│   │   │   ├── TaskList.jsx
+│   │   │   ├── LoginForm.jsx
+│   │   │   ├── RegisterForm.jsx
+│   │   │   ├── GlyphStateManager.jsx
+│   │   │   ├── PDFUploader.jsx
+│   │   │   ├── ChatInterface.jsx
+│   │   │   ├── DocumentViewer.jsx
+│   │   │   └── KnowledgeGraph.jsx
+│   │   ├── 📁 context/
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── TaskContext.jsx
+│   │   ├── 📁 pages/
+│   │   │   ├── HomePage.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── RegisterPage.jsx
+│   │   │   └── IntelligencePage.jsx
+│   │   ├── 📁 assets/
+│   │   │   └── 📁 glyphs/
+│   │   │       ├── yn.svg
+│   │   │       ├── yt.svg
+│   │   │       ├── yv.svg
+│   │   │       ├── yz.svg
+│   │   │       └── ys.svg
+│   │   ├── 📁 styles/
+│   │   │   └── globals.css
+│   │   ├── 📁 utils/
+│   │   │   ├── glyphMap.js
+│   │   │   └── constants.js
+│   │   ├── main.jsx
+│   │   └── App.jsx
+│   ├── 📁 tests/
+│   │   ├── ui.test.jsx
+│   │   └── setup.js
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   ├── nginx.conf
+│   ├── index.html
+│   └── Dockerfile
+├── 📁 docs/
+│   ├── living-manifest.md
+│   ├── 📁 api/
+│   │   ├── graphql-reference.md
+│   │   ├── glyph-api.md
+│   │   ├── subscription-events.md
+│   │   ├── pdf-intelligence.md
+│   │   └── chat-api.md
+│   ├── 📁 ui/
+│   │   ├── component-gallery.md
+│   │   ├── glyph-visualization.md
+│   │   ├── state-management.md
+│   │   └── intelligence-interface.md
+│   ├── 📁 deployment/
+│   │   ├── production-checklist.md
+│   │   ├── troubleshooting.md
+│   │   └── monitoring-guide.md
+│   ├── 📁 cognition/
+│   │   ├── glyph-ontology.md
+│   │   ├── spiral-methodology.md
+│   │   └── use-cases.md
+│   ├── 📁 intelligence/
+│   │   ├── pdf-processing.md
+│   │   ├── vector-search.md
+│   │   └── chat-agents.md
+│   └── 📁 scripts/
+│       ├── generate-diagrams.js
+│       └── docs-server.js
+├── 📁 infra/
+│   ├── docker-compose.yml
+│   ├── docker-compose.prod.yml
+│   ├── 📁 nginx/
+│   │   ├── nginx.conf
+│   │   └── ssl/
+│   ├── 📁 monitoring/
+│   │   ├── prometheus.yml
+│   │   ├── grafana-dashboard.json
+│   │   └── alerts.yml
+│   ├── 📁 database/
+│   │   ├── mongo-init.js
+│   │   └── backup-script.sh
+│   └── 📁 kubernetes/
+│       ├── deployment.yaml
+│       ├── service.yaml
+│       ├── ingress.yaml
+│       └── configmap.yaml
+├── 📁 intelligence/
+│   ├── 📁 vector-db/
+│   │   ├── chroma-setup.js
+│   │   ├── qdrant-setup.js
+│   │   └── weaviate-setup.js
+│   ├── 📁 models/
+│   │   ├── openai-config.js
+│   │   ├── local-models.js
+│   │   └── ollama-setup.md
+│   ├── 📁 embeddings/
+│   │   ├── openai-embeddings.js
+│   │   ├── local-embeddings.js
+│   │   └── sentence-transformers.js
+│   └── 📁 parsers/
+│       ├── pdf-parser.js
+│       ├── docx-parser.js
+│       └── text-processor.js
+├── 📁 scripts/
+│   ├── start-platform.sh
+│   ├── deploy-production.sh
+│   ├── backup-database.sh
+│   ├── health-check.sh
+│   ├── setup-environment.sh
+│   ├── mongo-init.js
+│   └── install-dependencies.sh
+├── 📁 .github/
+│   ├── 📁 workflows/
+│   │   ├── deploy.yml
+│   │   ├── test.yml
+│   │   ├── security-scan.yml
+│   │   └── release.yml
+│   ├── 📁 ISSUE_TEMPLATE/
+│   │   ├── bug-report.md
+│   │   ├── feature-request.md
+│   │   └── documentation.md
+│   └── pull_request_template.md
+├── package.json
+├── docker-compose.yml
+├── start-platform.sh
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── README.md
+├── ROADMAP.md
+└── CONTRIBUTING.md
+
+### **Root package.json**
+```json
+{
+  "name": "y-axis-platform-complete",
+  "version": "1.0.0",
+  "description": "Complete Y-AXIS Platform - Cognitive Engine with PDF Intelligence",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:ui\"",
+    "dev:api": "cd api && npm run dev",
+    "dev:ui": "cd ui && npm run dev",
+    "dev:intel": "cd intelligence && npm run dev",
+    "build": "npm run build:api && npm run build:ui",
+    "build:api": "cd api && npm run build",
+    "build:ui": "cd ui && npm run build",
+    "start": "docker-compose up -d",
+    "start:prod": "docker-compose -f infra/docker-compose.prod.yml up -d",
+    "stop": "docker-compose down",
+    "test": "npm run test:api && npm run test:ui",
+    "test:api": "cd api && npm test",
+    "test:ui": "cd ui && npm test",
+    "test:intel": "cd intelligence && npm test",
+    "clean": "rm -rf api/node_modules ui/node_modules api/logs ui/dist",
+    "setup": "npm run install:all && cp .env.example .env",
+    "install:all": "npm install && cd api && npm install && cd ../ui && npm install && cd ../intelligence && npm install",
+    "logs": "docker-compose logs -f",
+    "backup": "./scripts/backup-database.sh",
+    "health": "./scripts/health-check.sh",
+    "deploy": "./scripts/deploy-production.sh"
+  },
+  "keywords": [
+    "cognition",
+    "graphql",
+    "react",
+    "mongodb",
+    "pdf-intelligence",
+    "vector-search",
+    "ai-chat",
+    "semantic-architecture"
+  ],
+  "author": "Y-AXIS Platform Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
+```
+
+### **Enhanced .env.example**
+```bash
+# Y-AXIS Platform - Complete Environment Configuration
+
+# ====================
+# Database Configuration
+# ====================
+MONGO_URI=mongodb://localhost:27017/y-axis-platform
+MONGO_ROOT_PASSWORD=your_secure_password_here
+
+# ====================
+# Backend Configuration  
+# ====================
+NODE_ENV=development
+PORT=4000
+JWT_SECRET=your_super_secure_jwt_secret_here
+FRONTEND_URL=http://localhost:5173
+
+# ====================
+# Frontend Configuration
+# ====================
+VITE_API_URL=http://localhost:4000/graphql
+
+# ====================
+# PDF Intelligence Configuration
+# ====================
+# Vector Database
+CHROMA_DB_URL=http://localhost:8000
+# or QDRANT_URL=http://localhost:6333
+# or WEAVIATE_URL=http://localhost:8080
+
+# AI Model Configuration
+OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_BASE_URL=https://api.openai.com/v1
+AI_MODEL=gpt-3.5-turbo
+
+# Local Model Options (uncomment to use)
+# OLLAMA_BASE_URL=http://localhost:11434/v1
+# LOCAL_MODEL=llama2
+# EMBEDDING_MODEL=all-MiniLM-L6-v2
+
+# ====================
+# Deployment Configuration
+# ====================
+# For production deployment
+# VITE_API_URL=https://your-domain.com/graphql
+# FRONTEND_URL=https://your-domain.com
+# MONGO_URI=mongodb://your-production-db
+
+# ====================
+# Monitoring & Analytics
+# ====================
+LOG_LEVEL=info
+METRICS_PORT=9090
+```
+
+### **Enhanced docker-compose.yml**
+```yaml
+version: '3.8'
+
+services:
+  # yv - Data Persistence Layer
+  mongodb:
+    image: mongo:7.0
+    container_name: y-axis-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: y-axis-platform
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - y-axis-network
+    restart: unless-stopped
+
+  # yv - Vector Database (ChromaDB)
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: y-axis-chroma
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - y-axis-network
+    restart: unless-stopped
+
+  # AI Model Server (Ollama - Optional)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: y-axis-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - y-axis-network
+    restart: unless-stopped
+    profiles: ["local-ai"]
+
+  # yn - Backend Origin Node
+  backend:
+    build: 
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: y-axis-api
+    environment:
+      NODE_ENV: production
+      MONGO_URI: mongodb://admin:${MONGO_ROOT_PASSWORD}@mongodb:27017/y-axis-platform?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 4000
+      FRONTEND_URL: ${FRONTEND_URL}
+      CHROMA_DB_URL: http://chromadb:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+      AI_MODEL: ${AI_MODEL}
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongodb
+      - chromadb
+    networks:
+      - y-axis-network
+    healthcheck:
+      test: ["CMD", "node", "health-check.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    volumes:
+      - ./api/logs:/app/logs
+      - /tmp/uploads:/app/uploads
+
+  # yt - Frontend Uplink
+  frontend:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    container_name: y-axis-ui
+    environment:
+      VITE_API_URL: ${VITE_API_URL}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - y-axis-network
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  chroma_data:
+  ollama_data:
+
+networks:
+  y-axis-network:
+    driver: bridge
+```
+
+### **ROADMAP.md**
+```markdown
+# Y-AXIS Platform Roadmap
+
+## 🎯 Phase 1 - Core Platform (✅ COMPLETE)
+- [x] GraphQL Backend with MongoDB
+- [x] React Frontend with Glyph Visualization
+- [x] User Authentication & Authorization
+- [x] Real-time Subscriptions
+- [x] Docker Containerization
+
+## 🎯 Phase 2 - PDF Intelligence (✅ COMPLETE)  
+- [x] PDF Upload & Text Extraction
+- [x] Vector Embeddings & Semantic Search
+- [x] AI Chat Interface with Document Context
+- [x] Source Citations & References
+
+## 🎯 Phase 3 - Advanced Features (🔄 IN PROGRESS)
+- [ ] Multi-format Document Support (DOCX, TXT)
+- [ ] Advanced Vector Search with Hybrid Retrieval
+- [ ] Document Collaboration & Sharing
+- [ ] Advanced Glyph Visualization
+
+## 🎯 Phase 4 - Enterprise Features (📅 PLANNED)
+- [ ] Team Workspaces
+- [ ] Advanced Analytics & Insights
+- [ ] API Rate Limiting & Quotas
+- [ ] Advanced Security Features
+
+## 🎯 Phase 5 - AI Enhancement (📅 PLANNED)
+- [ ] Multi-modal AI (Images, Audio)
+- [ ] Custom Model Training
+- [ ] Advanced NLP Pipelines
+- [ ] Automated Knowledge Graphs
+```
+
+### **CONTRIBUTING.md**
+```markdown
+# Contributing to Y-AXIS Platform
+
+## Development Setup
+1. Fork the repository
+2. Run `npm run setup` to install dependencies
+3. Copy `.env.example` to `.env` and configure
+4. Run `npm run dev` to start development servers
+
+## Code Style
+- Follow existing glyph semantics (`yn`, `yt`, `yv`, `yz`, `ys`)
+- Write comprehensive tests
+- Update documentation for new features
+- Use meaningful commit messages
+
+## Pull Request Process
+1. Create a feature branch
+2. Add tests for new functionality
+3. Update documentation
+4. Ensure all tests pass
+5. Submit PR with clear description
+```
+
+## 🚀 Deployment Scripts
+
+### **scripts/start-platform.sh**
+```bash
+#!/bin/bash
+
+# Y-AXIS Platform Complete Startup Script
+echo "🌀 Starting Y-AXIS Platform with PDF Intelligence..."
+
+# Check dependencies
+check_dependency() {
+    if ! command -v $1 &> /dev/null; then
+        echo "❌ $1 is required but not installed."
+        return 1
+    fi
+    return 0
+}
+
+echo "🔍 Checking dependencies..."
+check_dependency node || exit 1
+check_dependency npm || exit 1
+check_dependency docker || exit 1
+check_dependency docker-compose || exit 1
+
+# Setup environment
+if [ ! -f .env ]; then
+    echo "📝 Creating .env file from template..."
+    cp .env.example .env
+    echo "⚠️  Please edit .env file with your configuration before continuing."
+    exit 1
+fi
+
+# Build and start
+echo "🐳 Building and starting containers..."
+docker-compose down
+docker-compose build --no-cache
+docker-compose up -d
+
+echo "⏳ Waiting for services to initialize..."
+sleep 15
+
+# Health checks
+echo "🏥 Performing health checks..."
+
+services=("mongodb" "chromadb" "backend" "frontend")
+for service in "${services[@]}"; do
+    if docker ps | grep -q $service; then
+        echo "✅ $service is running"
+    else
+        echo "❌ $service failed to start"
+        docker-compose logs $service
+        exit 1
+    fi
+done
+
+echo ""
+echo "🎉 Y-AXIS Platform is ready!"
+echo ""
+echo "🌐 Access Points:"
+echo "   Frontend: http://localhost:5173"
+echo "   GraphQL: http://localhost:4000/graphql"
+echo "   ChromaDB: http://localhost:8000"
+echo "   MongoDB: localhost:27017"
+echo ""
+echo "📚 Next Steps:"
+echo "   1. Open http://localhost:5173"
+echo "   2. Register a new account"
+echo "   3. Upload PDF documents"
+echo "   4. Start chatting with your documents!"
+echo ""
+echo "🌀 Cognitive document intelligence activated."
+```
+
+## 📦 Package Creation Command
+
+```bash
+# Create the complete package
+zip -r y-axis-platform-complete.zip . \
+  -x "node_modules/*" \
+     "*.log" \
+     ".git/*" \
+     "dist/*" \
+     "logs/*" \
+     "*.tmp" \
+     ".DS_Store"
